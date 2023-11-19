@@ -13,8 +13,8 @@ The algorithm works (in it's current form) with stationary data, meaning that th
 The DeconvFct.m file contains the main functions used to perform deconvolution, there are optionnal inputs that can be changed to ensure correct results.
 
 ## Example provided
-ExampleConvolution.py presents a simple example of how to apply convolution in the spectral domain (Marcotte & Pasquier, 2008).
-ExampleDeconvolution.py provideds an example of how to apply deconvolution in stationary conditions (Dion & al. 2022).
+- ExampleConvolution.py presents a simple example of how to apply convolution in the spectral domain (Marcotte & Pasquier, 2008).
+- ExampleDeconvolution.py provideds an example of how to apply deconvolution in stationary conditions (Dion & al. 2022).
 
 ## Reference for this work
 Corresponding email of the author: gabriel.dion@polymtl.ca
