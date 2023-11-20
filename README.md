@@ -9,7 +9,7 @@ To use the deconvolution algorithm, only the borehole outlet temperature and the
 
 ## Conditions to have stable deconvolution
 - Data must have constant time steps. It is the user's responsability to ensure that there is no gap in the data, or that they are filled/interpolated with appropriate values. The [pchip](https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.pchip_interpolate.html) interpolator is used within the algorithm, and is thus recommended to amend inconstant time steps.
-- The algorithm works (in it's current form) with stationary data, meaning that the operating conditions (i.e., circulating flow rate) are maintained constant through time.
+- The algorithm works (in its current form) with stationary data, meaning that the operating conditions (i.e., circulating flow rate) are maintained constant through time.
 - The `DeconvFct.py` file contains the main functions used to perform deconvolution, there are optionnal inputs that can be changed to ensure correct results.
 
 ## Example provided

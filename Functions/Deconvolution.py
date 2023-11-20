@@ -1,7 +1,8 @@
 import numpy as np
-import scipy as sc
+from scipy.special import expi
 from scipy.optimize import minimize
 from scipy.interpolate import pchip_interpolate as pchip
+from scipy.sparse import diags, dia_matrix, vstack
 import matplotlib.pyplot as plt
 from time import perf_counter
 
@@ -83,7 +84,6 @@ def deconv_fct(t, f, temp, n_nodes=35, tol=1e-4, c=2, fig_g0=False, fig_g=False)
     # constraint and no constraint in last resort.
 
     # 6 - Set optimizer parameters
-    # opts_SLSQP = {'ftol': tol, 'eps': 1e-10, 'disp': True, 'maxiter': 1000}
     opts_trust = {'gtol': tol, 'xtol': 1e-6, 'barrier_tol': 0, 'disp': True, 'maxiter': 1000}
 
     # 7 - Perform main minimization
@@ -176,15 +176,14 @@ def deconv0(idall, f, temp):
 
     # 1 - Define objective function
     def obj_fun0(x, t, inc, temperature):
-        return rmse(conv_fct(inc, x[0] * sc.special.expi(-x[1] / (t + 1))) -
-                    temperature)
+        return rmse(conv_fct(inc, x[0]*expi(-x[1]/(t+1)))-temperature)
 
     # 2 - Perform the optimization on 2 parameters
     x0 = np.array([1., 1.])
     x_opt = minimize(obj_fun0, x0, (idall, f, temp), method='Nelder-Mead')
 
     # 3 - Compute the g0 using fitted parameters
-    return x_opt.x[0]*sc.special.expi(-x_opt.x[1]/(idall+1))
+    return x_opt.x[0]*expi(-x_opt.x[1]/(idall+1))
 
 
 def set_weight(g0_full, f, temp):
@@ -238,7 +237,7 @@ def constraints(t, nodes, constr):
     n = len(nodes)
 
     # 1 - First constraint: positive first derivative
-    a1 = sc.sparse.diags([-np.ones(n), np.ones(n - 1)], [0, 1], shape=(n - 1, n))
+    a1 = diags([-np.ones(n), np.ones(n - 1)], [0, 1], shape=(n - 1, n))
     b1 = np.zeros(n - 1)
 
     # 2 - Second constraint: negative second derivative on the last section
@@ -253,14 +252,14 @@ def constraints(t, nodes, constr):
     for kk in range(n - 2 - nodes_c2):
         c = (nodes[nodes_c2 + kk + 2] - nodes[nodes_c2 + kk + 1]) / (nodes[nodes_c2 + kk + 1] - nodes[nodes_c2 + kk])
         a2[kk, nodes_c2 + kk:nodes_c2 + kk + 3] = [-c, (1 + c), -1]
-    a2 = sc.sparse.dia_matrix(a2)
+    a2 = dia_matrix(a2)
 
     b2 = np.zeros(n - 2 - nodes_c2)  # [Mx1] vector with M=N-2
 
     # 3 - Setting the output constraints depending on the choice wanted
     if constr == 2:
         # Joining the first and second derivative constraint.
-        a = sc.sparse.vstack((a1, a2))
+        a = vstack((a1, a2))
         b = np.concatenate((b1, b2))
     elif constr == 1:
         a = a1
@@ -300,7 +299,7 @@ def show_results(fig_number, t, nodes, g, temp, temp_conv):
     rms = rmse(temp_conv - temp)
     dg = np.diff(np.concatenate((np.array([0]), g)))
 
-    fig = figure_ini(fig_number, 17, 10)
+    fig = figure_ini(fig_number, 17, 12)
 
     ax1 = fig.add_subplot(211)
     ax1.plot(t/(24*3600), g, color='k', label=r'$\hat{g}$', ls='-', markevery=nodes, marker='o', markersize=5,
