@@ -6,7 +6,7 @@ from scipy.interpolate import pchip_interpolate as pchip
 import matplotlib.pyplot as plt
 from time import perf_counter
 
-from .Conv import conv_fft
+from .Convolution import conv_fft
 from .Utilitaries import rmse
 from .Fig import figure_ini, color
 
@@ -19,8 +19,8 @@ def deconv(t, f, temp_outlet, n_nodes=35, tol=1e-3, c=2, fig_g0=False, fig_g=Fal
     temperature variations.
 
     :param t: Time vector starting at 0, with constant time step (see [1]) [s]
-    :param f: Incremental temperature function [^oC]
-    :param temp_outlet: Experimental temperature variation (T_exp = T_out-T_0) [^oC]
+    :param f: Incremental temperature function [degC]
+    :param temp_outlet: Experimental temperature variation (T_exp = T_out-T_0) [degC]
     :param n_nodes: (optional) Number of nodes to optimized on the transfer function (default is 30) [-]
     :param tol: (optional) Function tolerance for the minimisation solver (default is 1e-3) [-]
     :param c: (optinal) Choice of constraints (default 2):
@@ -32,8 +32,8 @@ def deconv(t, f, temp_outlet, n_nodes=35, tol=1e-3, c=2, fig_g0=False, fig_g=Fal
 
     :return:
         g: Interpolated estimated STgF obtained by deconvolution [-]
-        temp_conv: Estimated convolved temperature using "g" [^oC]
-        rmse_temp: Root-mean square error between the convolved and experimental temperature [^oC]
+        temp_conv: Estimated convolved temperature using "g" [degC]
+        rmse_temp: Root-mean square error between the convolved and experimental temperature [degC]
         g_opt: Output variables of the solver [-]
         time_dec: Computing time to converge [s]
 
@@ -155,8 +155,8 @@ def deconv0(idall, f, temp):
     Function that computes an initial guess of the deconvolution based on an
     infinite line source model.
     :param idall: Time vector in chronological order from 1 to len(time vector)
-    :param f: Incremental temperature function [^oC]
-    :param temp: Experimental temperature variation (T_exp = T_out-T_0) [^oC]
+    :param f: Incremental temperature function [degC]
+    :param temp: Experimental temperature variation (T_exp = T_out-T_0) [degC]
     :return g0full: Initial guess of the transfer function [-]
     """
 
@@ -178,8 +178,8 @@ def set_weight(g0_full, f, temp):
     Set the weights of each term of the objective function based on the weights obtained with the initial guess.
     The wanted weights are so that e[0]~70%, e[1]~15% and e[2]~15%.
     :param g0_full: Initial guess of the transfer function [-]
-    :param f: Incremental temperature function [^oC]
-    :param temp: Experimental temperature variation (T_exp = T_out-T_0) [^oC]
+    :param f: Incremental temperature function [degC]
+    :param temp: Experimental temperature variation (T_exp = T_out-T_0) [degC]
     :return w: The weights of each term of the objective function to respect the desired proportion.
     """
 
@@ -267,8 +267,8 @@ def obj_fun(g_iter, nodes, idall, f, temp, w):
     :param g_iter: Noded transfer function to be optimized [-]
     :param nodes: The nodes defined on the transfer function [-]
     :param idall: Time vector in chronological order from 1 to len(time vector)
-    :param f: Incremental temperature function [^oC]
-    :param temp: Experimental temperature variation (T_exp = T_out-T_0) [^oC]
+    :param f: Incremental temperature function [degC]
+    :param temp: Experimental temperature variation (T_exp = T_out-T_0) [degC]
     :param w: Weights for each term of the objective function [-]
     return sum(e): Multi-objective function value to minimize [-]
     """
@@ -300,8 +300,8 @@ def show_results(fig_number, t, nodes, g, temp, temp_conv):
     :param t: Time vector starting at 0, with constant time step [s]
     :param nodes: The nodes defined on the transfer function [-]
     :param g: Optimized transfer function [-]
-    :param temp: Experimental temperatures [^oC]
-    :param temp_conv: Convolved temperatures [^oC]
+    :param temp: Experimental temperatures [degC]
+    :param temp_conv: Convolved temperatures [degC]
     :return: A figure
     """
 
@@ -318,7 +318,7 @@ def show_results(fig_number, t, nodes, g, temp, temp_conv):
     ax2 = fig.add_subplot(122)
     ax2.plot(t/(24*3600), temp, color='k', label=r'$T$')
     ax2.plot(t/(24*3600), temp_conv, color=color(0), label=r'$T_{conv}$')
-    ax2.text(0.3, 0.9, '$rmse$ = '+str(np.round(rms, 3))+'$^o$C')
+    ax2.text(0.3, 0.9, '$rmse$ = '+str(np.round(rms, 3))+'$deg$C')
     ax2.set_xlabel(r't (days)')
     ax2.set_ylabel(r'$T$ ($^\circ$C)')
     ax2.legend()
