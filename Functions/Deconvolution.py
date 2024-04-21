@@ -89,6 +89,7 @@ def deconv_fct(t, f, temp, n_nodes=35, tol=1e-4, c=2, fig_g0=False, fig_g=False)
     # 7 - Perform main minimization
     g_opt = minimize(obj_fun, g0, (nodes, idall, f, temp, w, w_array), method='trust-constr',
                      bounds=bnds, constraints=const, options=opts_trust)
+    # TODO: Continue to work with different method to boost performance
 
     # 8 - Final interpolation and convolution
     g = pchip(nodes, g_opt.x, idall)                    # Interpolation

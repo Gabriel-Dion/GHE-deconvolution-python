@@ -1,11 +1,14 @@
 """
 Example of convolution on thermal response test data
-In python, run this file within the GHE-deconvolution-python project.
 """
-
+import os, sys
 import numpy as np
 import matplotlib.pyplot as plt
 from time import perf_counter
+
+# Add project path to python
+project_path = os.path.dirname(os.path.abspath(__name__))
+sys.path.insert(0, project_path)
 
 from Functions.Convolution import conv_fct
 from Functions.Utilitaries import rmse, figure_ini, color
