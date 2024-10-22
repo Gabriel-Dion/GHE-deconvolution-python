@@ -10,8 +10,8 @@ from time import perf_counter
 project_path = os.path.dirname(os.path.abspath(__name__))
 sys.path.insert(0, project_path)
 
-from Functions.Convolution import conv_fct
-from Functions.Utilitaries import rmse, figure_ini, color
+from src.Convolution import conv_fct
+from src.Utilitaries import rmse, figure_ini, color
 
 # Import synthetic data
 DATA = np.loadtxt('Data/Data.csv', delimiter=',', skiprows=1)

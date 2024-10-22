@@ -10,8 +10,8 @@ import numpy as np
 project_path = os.path.dirname(os.path.abspath(__name__))
 sys.path.insert(0, project_path)
 
-from Functions.Deconvolution import deconv_fct
-from Functions.Utilitaries import rmse
+from src.Deconvolution import deconv_fct
+from src.Utilitaries import rmse
 
 # Import synthetic data
 DATA = np.loadtxt('Data/Data.csv', delimiter=',', skiprows=1)

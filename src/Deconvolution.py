@@ -238,7 +238,7 @@ def constraints(t, nodes, constr):
     n = len(nodes)
 
     # 1 - First constraint: positive first derivative
-    a1 = diags([-np.ones(n), np.ones(n - 1)], [0, 1], shape=(n - 1, n))
+    a1 = diags([-1, 1], offsets=[0, 1], shape=(n - 1, n)) #type: ignore
     b1 = np.zeros(n - 1)
 
     # 2 - Second constraint: negative second derivative on the last section

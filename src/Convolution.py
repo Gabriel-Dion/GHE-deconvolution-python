@@ -1,5 +1,10 @@
 import numpy as np
+import math
 
+def next_power_of_2(n):
+    return 2 ** math.ceil(math.log2(2*n))
+
+# Try with PyFFTW
 
 def conv_fct(x, y):
     """
@@ -10,10 +15,9 @@ def conv_fct(x, y):
     :return: Convolution results of the two input vectors
     """
 
-    # Initial data
-    n = len(x)  # Data length
+    nb = len(x)  # Data length
 
     # Convolution
-    conv = np.real(np.fft.ifft(np.fft.fft(x, 2*n-1)*np.fft.fft(y, 2*n-1)))
+    conv = np.fft.ifft(np.fft.fft(x, n=next_power_of_2(nb))*np.fft.fft(y, n=next_power_of_2(nb)))
 
-    return conv[:n]
+    return conv.real[:nb]
