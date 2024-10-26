@@ -1,10 +1,9 @@
-import numpy as np
 import math
+import numpy as np
 
 def next_power_of_2(n):
     return 2 ** math.ceil(math.log2(2*n))
 
-# Try with PyFFTW
 
 def conv_fct(x, y):
     """

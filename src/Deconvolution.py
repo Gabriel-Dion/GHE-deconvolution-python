@@ -6,8 +6,8 @@ from scipy.sparse import diags, dia_matrix, vstack
 import matplotlib.pyplot as plt
 from time import perf_counter
 
-from Functions.Convolution import conv_fct
-from Functions.Utilitaries import rmse, figure_ini, color
+from src.Convolution import conv_fct
+from src.Utilitaries import rmse, figure_ini, color
 
 
 def deconv_fct(t, f, temp, n_nodes=35, tol=1e-4, c=2, fig_g0=False, fig_g=False):
@@ -87,7 +87,7 @@ def deconv_fct(t, f, temp, n_nodes=35, tol=1e-4, c=2, fig_g0=False, fig_g=False)
     opts_trust = {'gtol': tol, 'xtol': 1e-6, 'barrier_tol': 0, 'disp': True, 'maxiter': 1000}
 
     # 7 - Perform main minimization
-    g_opt = minimize(obj_fun, g0, (nodes, idall, f, temp, w, w_array), method='trust-constr',
+    g_opt = minimize(obj_fun, g0, args=(nodes, idall, f, temp, w, w_array), method='SLSQP', 
                      bounds=bnds, constraints=const, options=opts_trust)
     # TODO: Continue to work with different method to boost performance
 
