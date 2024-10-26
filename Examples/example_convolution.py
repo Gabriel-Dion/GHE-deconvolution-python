@@ -24,7 +24,7 @@ g = G[:, 1]
 
 # Convolution algorithm
 f = np.diff(np.concatenate((np.array([0]), temperature_in-temperature_out)))
-tic = perf_counter()   
+tic = perf_counter()                                        # Start timer
 temperature_tmp = conv_fct(f, g)                            # Perform convolution
 toc = perf_counter()                                        # Stop timer
 temperature_convolved = temperature_tmp+temperature_out[0]  # Compute the outlet temperature
